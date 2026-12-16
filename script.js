@@ -1,7 +1,7 @@
 /* ===== RÉGLAGES DU SITE : modifie seulement ce bloc ===== */
 var CONFIG = {
   code: "FACI",                 // ton code promo (FACI1 si FACI est pris)
-  lien1xbet: "#",               // colle ici ton lien affilié 1xBet pronos-elephants
+  lien1xbet: "https://reffpa.com/L?tag=d_6508639m_97c_&site=6508639&ad=97",               // colle ici ton lien affilié 1xBet pronos-elephants
   ga: ""                        // ID Google Analytics (ex : G-XXXXXXX), laisse vide sinon
 };
 /* ======================================================== */
