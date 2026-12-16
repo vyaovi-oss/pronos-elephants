@@ -56,3 +56,6 @@ h3{margin:.2em 0 .4em;font-size:1.1rem}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--fo);color:#fff;display:flex;justify-content:center;align-items:center;gap:16px;padding:10px;z-index:20}
 .sticky b{color:var(--or);letter-spacing:2px}
 footer{background:#fff;border-top:1px solid var(--li);margin-top:48px;padding:24px 0}
+.banniere{display:block;max-width:970px;margin:24px auto;padding:0 16px;text-align:center;text-decoration:none}
+.banniere img{max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto}
+.banniere span{display:block;font-size:.7rem;color:var(--mu);margin-top:4px}

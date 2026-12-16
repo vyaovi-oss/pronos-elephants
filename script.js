@@ -1,8 +1,10 @@
 /* ===== RÉGLAGES DU SITE : modifie seulement ce bloc ===== */
 var CONFIG = {
   code: "FACI",                 // ton code promo (FACI1 si FACI est pris)
-  lien1xbet: "https://reffpa.com/L?tag=d_6508639m_97c_&site=6508639&ad=97",               // colle ici ton lien affilié 1xBet pronos-elephants
-  ga: ""                        // ID Google Analytics (ex : G-XXXXXXX), laisse vide sinon
+  lien1xbet: "https://reffpa.com/L?tag=d_6508639m_97c_&site=6508639&ad=97",
+  ga: "",                       // ID Google Analytics (ex : G-XXXXXXX), laisse vide sinon
+  banniereOrdi: "/img/banniere-ordi.gif",     // bannière horizontale (ordinateur)
+  banniereMobile: "/img/banniere-mobile.gif"  // bannière pour téléphone
 };
 /* ======================================================== */
 
@@ -16,6 +18,26 @@ document.querySelectorAll("a.aff").forEach(function(a){
     if (window.gtag) gtag("event","clic_affilie",{page: location.pathname});
   });
 });
+
+// Bannières (en haut du contenu et avant le pied de page)
+function banniere(){
+  var a = document.createElement("a");
+  a.className = "banniere"; a.href = CONFIG.lien1xbet;
+  a.target = "_blank"; a.rel = "sponsored nofollow noopener";
+  a.innerHTML = '<picture><source media="(max-width:700px)" srcset="'+CONFIG.banniereMobile+'">'+
+    '<img src="'+CONFIG.banniereOrdi+'" alt="Inscription 1xBet avec le code promo '+CONFIG.code+'" loading="lazy"></picture>'+
+    '<span>Publicité · 18+</span>';
+  a.querySelector("img").onerror = function(){ a.remove(); };
+  a.addEventListener("click", function(){
+    if (window.gtag) gtag("event","clic_banniere",{page: location.pathname});
+  });
+  return a;
+}
+var main = document.querySelector("main");
+if (main && main.firstElementChild){
+  main.insertBefore(banniere(), main.firstElementChild.nextSibling);
+  main.appendChild(banniere());
+}
 
 // Bouton copier
 document.querySelectorAll(".copy").forEach(function(b){
