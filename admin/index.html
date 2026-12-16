@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panneau – Pronos Éléphants</title>
+<style>
+:root{--or:#F77F00;--ve:#009E60;--fo:#13261c;--mu:#5d6b63;--li:#e7e2d8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f6f3ee;color:#1d2420}
+header{background:var(--fo);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{color:var(--or)}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--li);background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:15px}
+.tabs button.on{background:var(--or);color:#fff;border-color:var(--or)}
+.box{background:#fff;border:1px solid var(--li);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:18px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cfc8bb;border-radius:8px;font-size:15px;font-family:inherit}
+textarea{min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.add{background:var(--ve);color:#fff;margin-top:12px}
+.pub{background:var(--or);color:#fff;font-size:16px;padding:12px 20px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--li);padding:10px 0}
+.item:last-child{border:0}
+.item small{color:var(--mu)}
+.acts button{border:1px solid var(--li);background:#fff;border-radius:6px;padding:5px 8px;cursor:pointer}
+.empty{color:var(--mu);font-style:italic}
+#msg{margin:10px 0;padding:10px 14px;border-radius:10px;display:none}
+#msg.ok{display:block;background:#e6f6ee;color:#0b6b43}
+#msg.err{display:block;background:#fdeaea;color:#a12222}
+#msg.info{display:block;background:#fff4e6;color:#8a4b00}
+.hint{font-size:13px;color:var(--mu)}
+</style>
+</head>
+<body>
+<header>
+  <div>🐘 Panneau <b>Pronos Éléphants</b></div>
+  <div><button class="btn pub" id="publier">💾 Publier sur le site</button></div>
+</header>
+<div class="wrap">
+  <div id="msg"></div>
+  <div class="tabs">
+    <button data-t="pronos" class="on">⚽ Pronos</button>
+    <button data-t="elephants">🐘 Matchs des Éléphants</button>
+    <button data-t="ivoiriens">🌍 Ivoiriens en Europe</button>
+    <button data-t="ligue1">🏟️ Ligue 1 ivoirienne</button>
+    <button data-t="reglages">⚙️ Réglages</button>
+  </div>
+  <div id="zone"></div>
+  <p class="hint">Les changements ne sont visibles sur le site qu'après avoir cliqué sur « Publier sur le site » (1 à 2 minutes de délai).</p>
+</div>
+
+<script>
+var OWNER="vyaovi-oss", REPO="pronos-elephants", FICHIER="data/site.json", BRANCHE="main";
+
+var SECTIONS={
+  pronos:{titre:"Ajouter un prono",champs:[
+    {k:"date",l:"Date",t:"date"},
+    {k:"ligue",l:"Championnat",t:"select",o:["Premier League","Ligue 1","Ligue des champions"]},
+    {k:"match",l:"Match",p:"Équipe A – Équipe B"},
+    {k:"prono",l:"Prono",p:"Victoire Équipe A"},
+    {k:"cote",l:"Cote (facultatif)",p:"1.85"},
+    {k:"analyse",l:"Analyse (1 ou 2 phrases)",t:"textarea"}],
+    resume:function(x){return "<b>"+x.match+"</b> — "+x.prono+(x.cote?" @ "+x.cote:"")+"<br><small>"+x.date+" · "+x.ligue+"</small>";}},
+  elephants:{titre:"Ajouter un match des Éléphants",champs:[
+    {k:"date",l:"Date",t:"date"},
+    {k:"match",l:"Match",p:"Côte d'Ivoire – Adversaire"},
+    {k:"competition",l:"Compétition",p:"Amical, Qualifs CAN 2027…"},
+    {k:"lieu",l:"Lieu",p:"Ville"},
+    {k:"score",l:"Score (laisse vide si pas encore joué)",p:"2-1"}],
+    resume:function(x){return "<b>"+x.match+"</b> "+(x.score?"— "+x.score:"<small>(à venir)</small>")+"<br><small>"+x.date+" · "+x.competition+" · "+x.lieu+"</small>";}},
+  ivoiriens:{titre:"Ajouter un joueur suivi",champs:[
+    {k:"joueur",l:"Joueur"},
+    {k:"club",l:"Club"},
+    {k:"championnat",l:"Championnat",p:"Premier League, Ligue 1…"},
+    {k:"dernier_match",l:"Dernier match",p:"Titulaire, 1 but"}],
+    resume:function(x){return "<b>"+x.joueur+"</b> — "+x.club+"<br><small>"+x.championnat+" · "+x.dernier_match+"</small>";}},
+  ligue1:{titre:"Ajouter un résultat de Ligue 1 ivoirienne",champs:[
+    {k:"journee",l:"Journée",p:"J5"},
+    {k:"match",l:"Match",p:"ASEC Mimosas – Africa Sports"},
+    {k:"score",l:"Score",p:"1-0"}],
+    resume:function(x){return "<b>"+x.match+"</b> — "+x.score+"<br><small>"+x.journee+"</small>";}}
+};
+
+var DATA={pronos:[],elephants:[],ivoiriens:[],ligue1:[]}, SHA=null, onglet="pronos", modifie=false;
+
+function esc(v){return String(v||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function msg(t,c){var m=document.getElementById("msg");m.className=c;m.innerHTML=t;}
+function cle(){try{return localStorage.getItem("gh_token")||"";}catch(e){return "";}}
+function dateFr(iso){if(!iso||iso.indexOf("-")<0)return iso;var p=iso.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+
+// Encodage UTF-8 <-> base64 (accents)
+function b64e(s){return btoa(unescape(encodeURIComponent(s)));}
+function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,""))));}
+
+function api(methode,corps){
+  return fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FICHIER+(methode==="GET"?"?ref="+BRANCHE+"&t="+Date.now():""),{
+    method:methode,
+    headers:{"Authorization":"Bearer "+cle(),"Accept":"application/vnd.github+json"},
+    body:corps?JSON.stringify(corps):undefined
+  }).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||r.status);return j;});});
+}
+
+function charger(){
+  if(!cle()){onglet="reglages";afficher();msg("👋 Première utilisation : colle ta clé GitHub dans l'onglet <b>Réglages</b>.","info");return;}
+  msg("Chargement…","info");
+  api("GET").then(function(j){
+    SHA=j.sha; DATA=JSON.parse(b64d(j.content));
+    ["pronos","elephants","ivoiriens","ligue1"].forEach(function(k){if(!DATA[k])DATA[k]=[];});
+    msg("✅ Données chargées.","ok"); afficher();
+  }).catch(function(e){msg("❌ Impossible de charger : "+esc(e.message)+". Vérifie ta clé dans Réglages.","err");});
+}
+
+function afficher(){
+  document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===onglet);});
+  var z=document.getElementById("zone");
+  if(onglet==="reglages"){
+    z.innerHTML='<div class="box"><h2>Clé GitHub</h2>'+
+      '<p class="hint">Elle reste uniquement dans ce navigateur, sur ton ordinateur. Ne la partage jamais.</p>'+
+      '<label>Clé (commence par github_pat_)</label><input id="tok" type="password" value="'+esc(cle())+'">'+
+      '<button class="btn add" id="savetok">Enregistrer la clé</button> '+
+      '<button class="btn" id="deltok" style="margin-top:12px">Effacer la clé</button></div>';
+    document.getElementById("savetok").onclick=function(){try{localStorage.setItem("gh_token",document.getElementById("tok").value.trim());}catch(e){} onglet="pronos";charger();};
+    document.getElementById("deltok").onclick=function(){try{localStorage.removeItem("gh_token");}catch(e){} afficher();msg("Clé effacée.","info");};
+    return;
+  }
+  var S=SECTIONS[onglet], h='<div class="box"><h2>'+S.titre+'</h2><div class="row">';
+  S.champs.forEach(function(c){
+    var w=c.t==="textarea"?' style="grid-column:1/-1"':'';
+    h+='<div'+w+'><label>'+c.l+'</label>';
+    if(c.t==="select") h+='<select id="f_'+c.k+'">'+c.o.map(function(o){return "<option>"+o+"</option>";}).join("")+'</select>';
+    else if(c.t==="textarea") h+='<textarea id="f_'+c.k+'"></textarea>';
+    else h+='<input id="f_'+c.k+'" type="'+(c.t||"text")+'" placeholder="'+esc(c.p||"")+'">';
+    h+='</div>';
+  });
+  h+='</div><button class="btn add" id="ajouter">➕ Ajouter</button></div>';
+  h+='<div class="box"><h2>Liste actuelle ('+DATA[onglet].length+')</h2>';
+  if(!DATA[onglet].length) h+='<p class="empty">Rien pour l\'instant.</p>';
+  DATA[onglet].forEach(function(x,i){
+    var safe={}; Object.keys(x).forEach(function(k){safe[k]=esc(x[k]);});
+    h+='<div class="item"><div>'+S.resume(safe)+'</div><div class="acts">'+
+      '<button data-up="'+i+'" title="Monter">⬆️</button> <button data-del="'+i+'" title="Supprimer">🗑️</button></div></div>';
+  });
+  z.innerHTML=h+'</div>';
+  document.getElementById("ajouter").onclick=function(){
+    var o={},manque=false;
+    S.champs.forEach(function(c){
+      var v=document.getElementById("f_"+c.k).value.trim();
+      if(c.t==="date") v=dateFr(v);
+      o[c.k]=v;
+      if(!v && c.k!=="cote" && c.k!=="score") manque=true;
+    });
+    if(manque){msg("⚠️ Remplis tous les champs obligatoires.","err");return;}
+    DATA[onglet].unshift(o); modifie=true; afficher();
+    msg("Ajouté ✅ — pense à cliquer sur <b>Publier sur le site</b>.","info");
+  };
+  z.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+    if(!confirm("Supprimer cette ligne ?"))return;
+    DATA[onglet].splice(+b.dataset.del,1); modifie=true; afficher(); msg("Supprimé — pense à publier.","info");};});
+  z.querySelectorAll("[data-up]").forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.up; if(!i)return; var l=DATA[onglet]; var t=l[i]; l[i]=l[i-1]; l[i-1]=t; modifie=true; afficher();};});
+}
+
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){onglet=b.dataset.t;afficher();};});
+document.getElementById("publier").onclick=function(){
+  if(!cle()){onglet="reglages";afficher();return;}
+  msg("Publication en cours…","info");
+  api("PUT",{message:"Mise à jour depuis le panneau",content:b64e(JSON.stringify(DATA,null,2)),sha:SHA,branch:BRANCHE})
+    .then(function(j){SHA=j.content.sha;modifie=false;msg("🎉 Publié ! Le site sera à jour dans 1 à 2 minutes.","ok");})
+    .catch(function(e){msg("❌ Échec : "+esc(e.message)+". Recharge la page et réessaie.","err");});
+};
+window.onbeforeunload=function(){if(modifie)return "Tu n'as pas publié tes changements.";};
+charger();
+</script>
+</body>
+</html>

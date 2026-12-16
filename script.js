@@ -51,30 +51,67 @@ document.querySelectorAll(".copy").forEach(function(b){
 // Année
 var y = document.getElementById("y"); if (y) y.textContent = new Date().getFullYear();
 
+// ===== Données (remplies depuis le panneau /admin) =====
+var DATA = null;
+function charger(cle, cb){
+  if (DATA){ cb(DATA[cle] || null); return; }
+  fetch("/data/site.json?t="+Date.now()).then(function(r){return r.json();})
+    .then(function(d){ DATA=d; cb(d[cle] || null); }).catch(function(){ cb(null); });
+}
+function esc(x){ return String(x||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function remplir(id, lignes, cols){
+  var tb=document.getElementById(id);
+  if(!tb||!lignes||!lignes.length) return;
+  tb.innerHTML=lignes.map(function(l){
+    return "<tr>"+cols.map(function(c){ return "<td>"+esc(l[c])+"</td>"; }).join("")+"</tr>";
+  }).join("");
+}
+
 // Pronos
 function carte(p){
-  return '<div class="card prono"><div class="meta">'+p.date+' · '+p.ligue+'</div>'+
-    '<div class="match">'+p.match+'</div>'+
-    '<span class="pick">'+p.prono+'</span>'+(p.cote ? '<span class="cote">@ '+p.cote+'</span>' : '')+
-    '<p>'+p.analyse+'</p></div>';
+  return '<div class="card prono"><div class="meta">'+esc(p.date)+' · '+esc(p.ligue)+'</div>'+
+    '<div class="match">'+esc(p.match)+'</div>'+
+    '<span class="pick">'+esc(p.prono)+'</span>'+(p.cote ? '<span class="cote">@ '+esc(p.cote)+'</span>' : '')+
+    '<p>'+esc(p.analyse)+'</p></div>';
 }
 var VIDE = '<div class="card"><p>Les pronos du jour arrivent bientôt. Reviens plus tard !</p></div>';
-var liste = (window.PRONOS || []);
-var last = document.getElementById("last-pronos");
-if (last) last.innerHTML = liste.length ? liste.slice(0,3).map(carte).join("") : VIDE;
-var all = document.getElementById("all-pronos");
-if (all){
+function afficherPronos(liste){
+  var last = document.getElementById("last-pronos");
+  if (last) last.innerHTML = liste.length ? liste.slice(0,3).map(carte).join("") : VIDE;
+  var all = document.getElementById("all-pronos");
+  if (!all) return;
   var show = function(l){
     var f = l==="all" ? liste : liste.filter(function(p){ return p.ligue===l; });
     all.innerHTML = f.length ? f.map(carte).join("") : VIDE;
   };
   show("all");
   document.querySelectorAll(".f").forEach(function(b){
-    b.addEventListener("click", function(){
+    b.onclick = function(){
       document.querySelectorAll(".f").forEach(function(x){ x.classList.remove("on"); });
       b.classList.add("on"); show(b.dataset.l);
-    });
+    };
   });
+}
+if (document.getElementById("last-pronos") || document.getElementById("all-pronos")){
+  afficherPronos(window.PRONOS || []);
+  charger("pronos", function(d){ if(d) afficherPronos(d); });
+}
+
+// Éléphants (score vide = prochain match)
+if (document.getElementById("t-prochains")){
+  charger("elephants", function(d){
+    if(!d) return;
+    remplir("t-prochains", d.filter(function(m){return !m.score;}), ["date","match","competition","lieu"]);
+    remplir("t-resultats", d.filter(function(m){return m.score;}), ["date","match","score","competition"]);
+  });
+}
+// Ivoiriens en Europe
+if (document.getElementById("t-ivoiriens")){
+  charger("ivoiriens", function(d){ remplir("t-ivoiriens", d, ["joueur","club","championnat","dernier_match"]); });
+}
+// Ligue 1 ivoirienne
+if (document.getElementById("t-ligue1")){
+  charger("ligue1", function(d){ remplir("t-ligue1", d, ["journee","match","score"]); });
 }
 
 // Google Analytics (si ID rempli)
