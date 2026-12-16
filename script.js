@@ -2,7 +2,7 @@
 var CONFIG = {
   code: "FACI",                 // ton code promo (FACI1 si FACI est pris)
   lien1xbet: "https://reffpa.com/L?tag=d_6508639m_97c_&site=6508639&ad=97",
-  ga: "",                       // ID Google Analytics (ex : G-XXXXXXX), laisse vide sinon
+  ga: "GTM-T5ZXBLX5",           // ID Google (G-XXXXXXX ou GTM-XXXXXXX), laisse vide sinon
   banniereOrdi: "/img/banniere-ordi.gif",     // bannière horizontale (ordinateur)
   banniereMobile: "/img/banniere-mobile.gif"  // bannière pour téléphone
 };
@@ -80,9 +80,11 @@ if (all){
 // Google Analytics (si ID rempli)
 if (CONFIG.ga){
   var s = document.createElement("script");
-  s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id="+CONFIG.ga;
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/" + (CONFIG.ga.indexOf("GTM-")===0 ? "gtm.js" : "gtag/js") + "?id=" + CONFIG.ga;
   document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
-  gtag("js", new Date()); gtag("config", CONFIG.ga);
+  gtag("js", new Date());
+  if (CONFIG.ga.indexOf("G-")===0) gtag("config", CONFIG.ga);
 }
