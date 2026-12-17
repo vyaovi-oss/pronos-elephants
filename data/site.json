@@ -16,7 +16,68 @@
       "score": ""
     }
   ],
-  "ivoiriens": [],
+  "ivoiriens": [
+    {
+      "joueur": "Nicolas Pépé",
+      "club": "Villarreal",
+      "championnat": "La Liga",
+      "dernier_match": "Victoire 2-0 contre Rayo Vallecano, 1 but ⚽"
+    },
+    {
+      "joueur": "Armel Zohouri",
+      "club": "Reims",
+      "championnat": "Ligue 2",
+      "dernier_match": "Victoire 2-1 à Metz, 2 passes décisives"
+    },
+    {
+      "joueur": "Franck Kessié",
+      "club": "Atalanta",
+      "championnat": "Serie A",
+      "dernier_match": "Victoire 3-0 contre Genoa, 75 min"
+    },
+    {
+      "joueur": "Evan Ndicka",
+      "club": "AS Roma",
+      "championnat": "Serie A",
+      "dernier_match": "Défaite 1-2 à la Lazio, 90 min"
+    },
+    {
+      "joueur": "Ousmane Diomandé",
+      "club": "Nottingham Forest",
+      "championnat": "Premier League",
+      "dernier_match": "Nul 2-2 à Sunderland, 90 min"
+    },
+    {
+      "joueur": "Amad Diallo",
+      "club": "Manchester United",
+      "championnat": "Premier League",
+      "dernier_match": "Défaite 1-2 à Crystal Palace, entré en fin de match"
+    },
+    {
+      "joueur": "Elye Wahi",
+      "club": "Nice",
+      "championnat": "Ligue 1",
+      "dernier_match": "Défaite 1-2 contre Lens, 90 min"
+    },
+    {
+      "joueur": "Abdoul Ouattara",
+      "club": "Ipswich Town",
+      "championnat": "Premier League",
+      "dernier_match": "Défaite 0-3 contre Newcastle, 90 min"
+    },
+    {
+      "joueur": "Kassoum Ouattara",
+      "club": "Beşiktaş",
+      "championnat": "Süper Lig",
+      "dernier_match": "Victoire 3-1 à Gaziantep, 82 min"
+    },
+    {
+      "joueur": "Sébastien Haller",
+      "club": "Sanfrecce Hiroshima",
+      "championnat": "J1 League (Japon)",
+      "dernier_match": "Victoire 3-1 contre Kashima, 72 min"
+    }
+  ],
   "ligue1": [
     {
       "journee": "J9",
