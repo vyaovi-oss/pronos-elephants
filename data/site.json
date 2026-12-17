@@ -1,6 +1,14 @@
 {
   "pronos": [],
-  "elephants": [],
+  "elephants": [
+    {
+      "date": "24/03/2027",
+      "match": "Ghana – Côte d'Ivoire",
+      "competition": "Élim. CAN 2027 – J5",
+      "lieu": "Ghana",
+      "score": ""
+    }
+  ],
   "ivoiriens": [],
   "ligue1": []
 }
