@@ -17,5 +17,36 @@
     }
   ],
   "ivoiriens": [],
-  "ligue1": []
+  "ligue1": [
+    {
+      "journee": "J9",
+      "match": "Stella Club – Stade d'Abidjan",
+      "score": "2-0"
+    },
+    {
+      "journee": "J9",
+      "match": "ISCA – CO Korhogo",
+      "score": "2-1"
+    },
+    {
+      "journee": "J9",
+      "match": "FC San Pedro – Yamoussoukro FC",
+      "score": "1-1"
+    },
+    {
+      "journee": "J9",
+      "match": "SOA – SOL FC",
+      "score": "0-0"
+    },
+    {
+      "journee": "J9",
+      "match": "FC Mouna – ASEC Mimosas",
+      "score": "0-1"
+    },
+    {
+      "journee": "J9",
+      "match": "AFAD – OFC Adiaké",
+      "score": "1-1"
+    }
+  ]
 }
