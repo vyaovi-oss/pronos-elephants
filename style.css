@@ -61,3 +61,9 @@ footer{background:#fff;border-top:1px solid var(--li);margin-top:48px;padding:24
 .banniere span{display:block;font-size:.7rem;color:var(--mu);margin-top:4px}
 @media(max-width:480px){.code span{font-size:1.6rem;letter-spacing:2px;padding:4px 10px}.codebox{padding:16px 12px}.two{gap:16px}}
 html,body{overflow-x:hidden}
+.wa-float{position:fixed;right:16px;bottom:76px;z-index:30;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.wa-float:hover{filter:brightness(1.05)}
+@media(max-width:600px){.wa-float span{display:none}.wa-float{padding:12px;border-radius:50%}}
+.wa-bloc{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#e9fbf0;border:1px solid #b6efcb;border-radius:14px;padding:16px 20px;margin-top:32px;max-width:1068px}
+.wa-bloc p{margin:.2em 0 0;color:var(--mu)}
+.wa-btn{background:#25D366}
