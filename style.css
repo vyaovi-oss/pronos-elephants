@@ -59,3 +59,5 @@ footer{background:#fff;border-top:1px solid var(--li);margin-top:48px;padding:24
 .banniere{display:block;max-width:970px;margin:24px auto;padding:0 16px;text-align:center;text-decoration:none}
 .banniere img{max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto}
 .banniere span{display:block;font-size:.7rem;color:var(--mu);margin-top:4px}
+@media(max-width:480px){.code span{font-size:1.6rem;letter-spacing:2px;padding:4px 10px}.codebox{padding:16px 12px}.two{gap:16px}}
+html,body{overflow-x:hidden}

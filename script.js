@@ -1,6 +1,6 @@
 /* ===== RÉGLAGES DU SITE : modifie seulement ce bloc ===== */
 var CONFIG = {
-  code: "FACI",                 // ton code promo (FACI1 si FACI est pris)
+  code: "FAPRONO",              // ton code promo (à remplacer par CI225 quand il sera créé)
   lien1xbet: "https://reffpa.com/L?tag=d_6508639m_97c_&site=6508639&ad=97",
   ga: "GTM-T5ZXBLX5",           // ID Google (G-XXXXXXX ou GTM-XXXXXXX), laisse vide sinon
   banniereOrdi: "/img/banniere-ordi.gif",     // bannière horizontale (ordinateur)
@@ -35,8 +35,9 @@ function banniere(){
 }
 var main = document.querySelector("main");
 if (main && main.firstElementChild){
+  var nb = main.children.length;
   main.insertBefore(banniere(), main.firstElementChild.nextSibling);
-  main.appendChild(banniere());
+  if (nb > 1) main.appendChild(banniere());
 }
 
 // Bouton copier
